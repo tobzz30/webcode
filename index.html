@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ctc</title>
+  <link rel="stylesheet" href="/static/css/style1.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === i);
+      });
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function prevSlide() {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    }
+
+    document.getElementById('next').addEventListener('click', nextSlide);
+    document.getElementById('prev').addEventListener('click', prevSlide);
+
+    setInterval(nextSlide, 6000); // auto-slide every 6 seconds
+    showSlide(index);
+  });
+</script>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="/" class="logo">
+      <span class="code">Code</span><span class="care">L</span>
+    </a>
+  <div class="hamburger" id="hamburger">&#9776;</div>
+</header>
+<div class="overlay-menu" id="overlay-menu">
+  <div class="overlay-content">
+    <!-- <span class="close-btn" id="close-btn">&times;</span> -->
+    <ul class="overlay-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/static/pages/about.html">About Us</a></li>
+      <li><a href="/static/pages/services.html">Services</a></li>
+      <!-- <li><a href="#">Consulting</a></li> -->
+      <!-- <li><a href="#">Hospital Management</a></li> -->
+      <!-- <li><a href="#">GPO/Supply Chain</a></li> -->
+      <li><a href="/static/pages/tech.html">Technology</a></li>
+      <!-- <li><a href="#">Margin Improvement</a></li> -->
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Webinars</a></li>
+      <!-- <li><a href="#">Certificate Courses</a></li> -->
+      <li><a href="#">Newsletters</a></li>
+      <!-- <li><a href="#">Conferences</a></li> -->
+      <!-- <li><a href="#">Blogs</a></li> -->
+      <li><a href="#">Education</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+
+    <div class="overlay-contact">
+      <p><strong>PHONE:</strong> 336.327.6275</p>
+      <p><strong>ADDRESS:</strong> 1931 East Market Street, NC 27401</p>
+      <p><strong>EMAIL:</strong> akinbodejeremiah@gmail.com</p>
+      <input type="text" placeholder="Search..." class="search-box" />
+    </div>
+
+    <span class="close-btn" id="close-btn">&times;</span>
+  </div>
+</div>
+
+
+<section class="hero-carousel">
+  <div class="slide active" style="background-image: url('/static/img/p1.jpg');">
+    <div class="caption">
+      <h1>Our 5 core strengths are interim executive staffing,<br> hospital management, technology, supply chain and consulting.</h1>
+      <a href="#" class="hero-btn">Learn More</a>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('/static/img/p2.jpg');">
+    <div class="caption">
+      <h1>Innovative technology solutions<br>for community hospital success.</h1>
+      <a href="#" class="hero-btn">See Services</a>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('/static/img/p3.jpg');">
+    <div class="caption">
+      <h1>Driving operational excellence<br>through trusted consulting services.</h1>
+      <a href="#" class="hero-btn">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="slider-arrows">
+    <button id="prev" class="slider-btn">&#10094;</button>
+    <button id="next" class="slider-btn">&#10095;</button>
+  </div>
+</section>
+<section class="mission-section">
+  <div class="mission-container">
+    <div class="mission-left">
+      <h5>What Makes Us Tick?</h5>
+      <h2>Sustainable hospital<br>management.<br>Enduring health.</h2>
+      <button class="impact-btn">OUR IMPACT</button>
+    </div>
+    <div class="mission-right">
+      <p>
+        Ambition for the best in community hospital management<br>
+        leads us all. We care about the quality & integrity of our<br>
+        work above all else.
+      </p>
+      <div class="know-more">
+        <span class="line"></span>
+        <span class="know-text">KNOW MORE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="info-container">
+
+    <div class="info-card">
+      <img src="/static/images/newsletter-icon.png" alt="Newsletter Icon" class="info-icon" />
+      <h3>Newsletters</h3>
+      <p>Written by our industry experts.</p>
+      <span class="info-arrow">→</span>
+    </div>
+
+    <div class="info-card">
+      <img src="/static/images/certificate-icon.png" alt="Certificate Icon" class="info-icon" />
+      <h3>Certificate Courses</h3>
+      <p>Find out more about our Certificate courses</p>
+    </div>
+
+    <div class="info-card">
+      <img src="/static/images/jobboard-icon.png" alt="Job Board Icon" class="info-icon" />
+      <h3>Job Board</h3>
+      <p>Keep up to date with the latest healthcare job opportunities.</p>
+    </div>
+  </div>
+</section>
+<section class="category-tiles">
+  <div class="tiles-container">
+    <div class="tile tech">Technology</div>
+    <div class="tile staffing">Staffing</div>
+    <div class="tile supply">GPO/ Supply Chain</div>
+    <div class="tile consulting">Consulting</div>
+    <div class="tile hospital">Hospital Management</div>
+  </div>
+</section>
+<!-- Margin Improvement Section -->
+<section class="margin-improvement">
+  <div class="margin-text">
+    <h2>Margin Improvement</h2>
+    <p>
+      HealthTech consultants provide a comprehensive margin improvement assessment focused on identifying internal strengths and weaknesses, and external opportunities and threats. The HealthTech margin improvement findings are shared with senior leaders along with recommended strategies.
+    </p>
+    <button class="btn-outline">LEARN MORE</button>
+  </div>
+  <div class="margin-icon">
+    <img src="/static/images/margin-icon.png" alt="Margin Icon">
+  </div>
+</section>
+
+<!-- Our DNA Section -->
+<section class="our-dna">
+  <div class="dna-wrapper">
+    <h4><span class="line"></span> OUR DNA</h4>
+    <h2>
+      Our goal is to create purposeful work that works for<br>
+      both your community hospital and your patients.
+    </h2>
+  </div>
+</section>
+
+<section class="ethos-section">
+  <div class="video-container">
+    <video controls>
+      <source src="/static/videos/your-video.mp4" type="video/mp4" />
+    </video>
+  </div>
+<div class="ethos-text">
+    <!-- blue content -->
+     <h2>Our ethos</h2>
+    <div class="ethos-item">
+      <span data-number="01">Compassionate</span>
+      <p>We believe in compassion. We're quite hard on ourselves, but not on each other.</p>
+    </div>
+    <div class="ethos-item">
+    <span data-number="02">Humanity Obsessed</span>
+      <p>We strive to do work that adds value to people’s lives. We believe our industry needs to be transformed to create sustainable outcomes.</p>
+    </div>
+    <div class="ethos-item">
+       <span data-number="03">Trusted</span>
+      <p>We care about the healthcare industry, combined with our experience & knowledge, results in us being trusted partners & service providers.</p>
+    </div>
+  </div>
+</section>
+<section class="clients-section">
+  <div class="clients-container">
+    <h5><span class="line"></span> OUR CLIENTS</h5>
+    <h2>Some of the hospital clients we’re<br> proud to call our friends.</h2>
+
+    <div class="clients-logos">
+      <img src="/static/images/client-wha.png" alt="WHA" />
+      <img src="/static/images/client-upson.png" alt="UPSON Regional Medical Center" />
+      <img src="/static/images/client-tomah.png" alt="Tomah Health" />
+      <img src="/static/images/client-spooner.png" alt="Spooner Health" />
+      <img src="/static/images/client-icahn.png" alt="ICAHN" />
+      <img src="/static/images/client-hsh.png" alt="Hot Springs Health" />
+    </div>
+  </div>
+</section>
+<section class="conference-section">
+  <div class="conference-container">
+    <!-- Left Text Column -->
+    <div class="conference-text">
+      <h5><span class="line"></span> UPCOMING CONFERENCE</h5>
+      <h2>2025 Community Hospital<br>Leadership Conference</h2>
+      <p>Our next conference is taking place from September 7–10 in Louisville, Kentucky.</p>
+      <a href="#" class="btn-outline">LEARN MORE</a>
+    </div>
+
+    <!-- Right Images + Count -->
+    <div class="conference-media">
+      <div class="conference-images">
+        <img src="/static/images/conference-award.jpg" alt="Conference Award">
+        <img src="/static/images/conference-table.jpg" alt="Conference Table">
+      </div>
+      <div class="conference-stat">
+        <h3>10</h3>
+        <p><span class="underline"></span> PREVIOUS SUCCESSFUL CONFERENCES</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="case-studies">
+  <div class="case-container">
+    
+    <!-- Case Study 1 -->
+    <div class="case-card">
+      <img src="/static/images/case1.jpg" alt="Case Study 1">
+      <div class="case-content">
+        <h3>Case Study #1</h3>
+        <p>How we turned a hospital from a $20 Million loss to breakeven in less than one year.</p>
+        <a href="#">Read more</a>
+      </div>
+    </div>
+
+    <!-- Case Study 2 -->
+    <div class="case-card">
+      <img src="/static/images/case2.jpg" alt="Case Study 2">
+      <div class="case-content">
+        <h3>Case Study #2</h3>
+        <p>After one year of implementation, over 200 patients into the program with revenues of nearly $120,000.</p>
+        <a href="#">Read more</a>
+      </div>
+    </div>
+
+    <!-- Case Study 3 -->
+    <div class="case-card">
+      <img src="/static/images/case3.jpg" alt="Case Study 3">
+      <div class="case-content">
+        <h3>Case Study #3</h3>
+        <p>How we helped a hospital that failed to complete a CHNA and was being fined $100 000</p>
+        <a href="#">Read more</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="webinars-section">
+  <div class="webinars-container">
+    
+    <!-- Left content -->
+    <div class="webinars-left">
+      <h5><span class="line"></span> UPCOMING</h5>
+      <h2>Webinars</h2>
+      <p>
+        Hosted by our industry experts, these webinars are designed to provide you and your team with actionable insights and guidance that support improving performance, achieving compliance, reducing costs and ultimately improving patient care.
+      </p>
+      <p class="quote">
+        “The webinars that HealthTech give provides valuable information to assist our organization with staying in compliance.” 
+        <br>– Belen L. Manybanseng<br>
+        – CNO at Mountain Communities Healthcare District, Trinity Hospital.
+      </p>
+      <a href="#" class="btn-outline">LEARN MORE</a>
+    </div>
+
+    <!-- Right images & experience -->
+    <div class="webinars-right">
+      <div class="webinars-images">
+        <img src="/static/images/webinar1.jpg" alt="Webinar image 1">
+        <img src="/static/images/webinar2.jpg" alt="Webinar image 2">
+      </div>
+      <div class="experience-box">
+        <h1>50</h1>
+        <hr>
+        <p>Years of Experience</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<footer class="dark-footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <h4>GET STARTED</h4>
+      <h2>Your hospital transformation<br> starts with a conversation.</h2>
+      <p>Let's chat</p>
+      <p>PHONE: 615 309 6053</p>
+    </div>
+    <div class="footer-right">
+      <a href="#" class="btn-touch">GET IN TOUCH</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="legal">
+      <a href="#" class="legal-link">Legal Notice</a>
+      <p>All rights reserved.</p>
+    </div>
+
+    <div class="social-icons">
+      <a href="#"><img src="/static/icons/linkedin.svg" alt="LinkedIn" /></a>
+      <a href="#"><img src="/static/icons/tiktok.svg" alt="TikTok" /></a>
+      <a href="#"><img src="/static/icons/github.svg" alt="GitHub" /></a>
+      <a href="#"><img src="/static/icons/email.svg" alt="Email" /></a>
+      <a href="#"><img src="/static/icons/twitter.svg" alt="Twitter/X" /></a>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2025 HealthTech. Website by <span>4R Digital</span></p>
+    </div>
+  </div>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const hamburger = document.getElementById("hamburger");
+    const overlay = document.getElementById("overlay-menu");
+    const closeBtn = document.getElementById("close-btn");
+
+    hamburger.addEventListener("click", () => {
+      overlay.classList.add("open");
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("open");
+    });
+  });
+</script>
+</body>
+</html>

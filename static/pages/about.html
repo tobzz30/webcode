@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ctc Foundation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: white;
+    }
+
+    .navbar {
+      background: #0a2e65;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    } */
+
+    .logo img {
+      width: 30px;
+      height: auto;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #1e90ff;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .bar {
+      height: 3px;
+      width: 25px;
+      background-color: white;
+      margin: 4px 0;
+      transition: 0.4s;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #000;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        text-align: center;
+        padding: 1rem 0;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        margin: 10px 0;
+      }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #fff;
+      color: #1e90ff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .cta-button:hover {
+      background: #1e90ff;
+      color: white;
+    }
+    .logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.logo .code {
+  color: #f4c542;
+}
+
+.logo .care {
+  color: white;
+}
+.logo span {
+  margin: 0;
+  padding: 0;
+}
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+     <a href="/" class="logo">
+      <span class="code">Code</span><span class="care">L</span>
+    </a>
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/static/pages/services.html">Services</a></li>
+        <li><a href="/static/pages/portfolio.html">Portfolio</a></li>
+        <!-- <li><a href="#">Demo Apps</a></li> -->
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="about" style="background: #000; padding: 5rem 2rem;">
+    <div style="max-width: 1200px; margin: auto; text-align: center;" class="fade-in">
+      <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">About Us</h2>
+      <p style="font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin: auto;">
+        CodeL Foundation is a digital innovation company revolutionizing health access, diagnostics, and engagement through scalable platforms. With a relentless focus on quality, we design AI-powered and user-centric tools for real-world impact.
+      </p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; margin-top: 4rem; gap: 2rem;" class="fade-in">
+      <div style="flex: 1 1 300px; background: #111; padding: 2rem; border-radius: 10px;">
+        <h3 style="color: #1e90ff;">Our Vision</h3>
+        <p>To empower global healthcare through intelligent, inclusive, and sustainable digital platforms.</p>
+      </div>
+      <div style="flex: 1 1 300px; background: #111; padding: 2rem; border-radius: 10px;">
+        <h3 style="color: #1e90ff;">Our Mission</h3>
+        <p>We deliver secure and scalable systems that enhance diagnostics, automate care delivery, and support data-driven decision making.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #0e2a47; padding: 5rem 2rem;">
+    <div style="max-width: 1200px; margin: auto; text-align: center;" class="fade-in">
+      <h2 style="font-size: 2.2rem; margin-bottom: 2rem;">Meet Our Team</h2>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;">
+        <div style="background: #122e4e; border-radius: 8px; padding: 1.5rem; width: 250px;">
+          <img src="static/img/team1.jpg" alt="Team Member" style="width: 100%; border-radius: 50%; margin-bottom: 1rem;">
+          <h4>Coming Soon</h4>
+          <p style="font-size: 0.95rem;">Chief Data Scientist</p>
+        </div>
+        <div style="background: #122e4e; border-radius: 8px; padding: 1.5rem; width: 250px;">
+          <img src="/static/img/lucas.JPG" alt="Team Member" style="width: 100%; border-radius: 50%; margin-bottom: 1rem;">
+          <h4>Oluwatobi Akinbode</h4>
+          <p style="font-size: 0.95rem;">Chief Technology Officer</p>
+        </div>
+        <div style="background: #122e4e; border-radius: 8px; padding: 1.5rem; width: 250px;">
+          <img src="static/img/team3.jpg" alt="Team Member" style="width: 100%; border-radius: 50%; margin-bottom: 1rem;">
+          <h4>Coming Soon</h4>
+          <p style="font-size: 0.95rem;">UX/UI Engineer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <section style="background: #fff; color: #000; padding: 5rem 2rem;">
+    <div style="max-width: 1000px; margin: auto; text-align: center;" class="fade-in">
+      <h2 style="font-size: 2.2rem; margin-bottom: 2rem;">Our Journey</h2>
+      <div style="display: flex; flex-direction: column; gap: 2rem;">
+        <div>
+          <h4>2023 – Inception</h4>
+          <p>Development of various Machine Learning models to enhance prediction on health</p>
+        </div>
+        <div>
+          <h4>2024 – Product Launch</h4>
+          <p>Building and deployment of first AI application on Emotional Recognition</p>
+        </div>
+        <div>
+          <h4>2025 – Global Recognition</h4>
+          <p>
+      Member of global professional bodies, affirming our company’s mission
+  </p>
+</div>
+        <div>
+          <h4>2024 – Expansion</h4>
+          <p>Coming Soon</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #1e90ff; color: white; text-align: center; padding: 4rem 2rem;" class="fade-in">
+    <h2 style="font-size: 2rem;">Partner With Us</h2>
+    <p style="font-size: 1.1rem; max-width: 700px; margin: 1rem auto 2rem;">Whether you're a clinic, NGO, startup or government agency, our team is ready to help you build next-gen digital solutions.</p>
+    <a href="#contact" class="cta-button">Get in Touch</a>
+  </section>
+
+  <script>
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Scroll animation
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    fadeIns.forEach(fade => observer.observe(fade));
+  </script>
+</body>
+</html>

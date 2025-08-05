@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | CodeToCare Foundation</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+<header class="header">
+  <!-- <div class="logo">CodeLife</div> -->
+   <a href="/" class="logo">
+      <span class="code">Code</span><span class="care">L</span>
+    </a>
+  <div class="menu-toggle" id="mobile-menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/index.html">Home</a></li>
+    <li><a href="/static/pages/about.html">About</a></li>
+    <li><a href="/static/pages/services.html">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <!-- <li><a href="apps.html">Demo Apps</a></li> -->
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</header>
+
+<section class="hero">
+  <h1>Our Portfolio</h1>
+  <p>Explore some of our recent innovations, solutions, and digital tools powering global health systems.</p>
+</section>
+
+<section class="portfolio-section">
+  <div class="filter-buttons">
+    <button class="active" onclick="filterProjects('all')">All</button>
+    <button onclick="filterProjects('health')">Health</button>
+    <button onclick="filterProjects('ai')">AI Project</button>
+    <button onclick="filterProjects('research')">Research</button>
+    <button onclick="filterProjects('socials')">Socials</button>
+    <button onclick="filterProjects('bi')">Business Intelligence</button>
+    <button onclick="filterProjects('agriculture')">Agriculture</button>
+    <button onclick="filterProjects('bots')">Bots</button>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-card" data-category="health ai">
+      <img src="static/img/ai-diagnosis.jpg" alt="AI Diagnosis App">
+      <div class="portfolio-card-content">
+        <h3>AI Diagnosis App</h3>
+        <p>Machine learning system used to predict patient risk levels using real-time inputs from EHR systems.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card" data-category="health">
+      <img src="static/img/telehealth.jpg" alt="Telehealth Platform">
+      <div class="portfolio-card-content">
+        <h3>Telehealth Platform</h3>
+        <p>Real-time virtual consultation software deployed for remote clinics in underserved communities.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card" data-category="health bi">
+      <img src="static/img/ehr-system.jpg" alt="EHR System">
+      <div class="portfolio-card-content">
+        <h3>Custom EHR System</h3>
+        <p>Robust and secure EHR designed for a network of nonprofit hospitals across West Africa.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card" data-category="health research">
+      <img src="static/img/patient-dashboard.jpg" alt="Patient Dashboard">
+      <div class="portfolio-card-content">
+        <h3>Patient Analytics Dashboard</h3>
+        <p>Interactive tool visualizing KPIs from patient recovery and resource use for data-driven decisions.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card" data-category="ai bots">
+      <img src="static/img/device-integration.jpg" alt="IoT Integration">
+      <div class="portfolio-card-content">
+        <h3>IoT Device Integration</h3>
+        <p>Connected wearable devices to central hospital systems for real-time patient monitoring.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2025 SETIT HealthTech. All rights reserved.</p>
+</footer>
+ <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+
+    header {
+      background: #000;
+      padding: 1rem 2rem;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* .navbar .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 0.1rem;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    } */
+
+    .navbar {
+      background: #000;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero {
+      background: #0e2a47;
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .filter-buttons button {
+      background: #1e90ff;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .filter-buttons button:hover,
+    .filter-buttons button.active {
+      background: #0e2a47;
+    }
+
+    .portfolio-section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .portfolio-card-content {
+      padding: 1.5rem;
+    }
+
+    .portfolio-card-content h3 {
+      margin-top: 0;
+      color: #0e2a47;
+    }
+
+    .footer {
+      background: #000;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+    }
+
+    /* @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+        display: none;
+      }
+
+      .nav-links.mobile-active {
+        display: flex;
+      }
+    } */
+    .menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1100;
+}
+
+.bar {
+  height: 3px;
+  width: 25px;
+  background-color: white;
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: fixed;
+    top: 0;
+    right: -90%; /* Start hidden to the right */
+    width: 80%;
+    height: 50vh;
+    background-color: #000;
+    justify-content: center;
+    padding-left: 2rem;
+    transition: right 0.3s ease-in-out;
+    z-index: 999;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+
+  .nav-links.active {
+    right: 0; /* Slide into view */
+  }
+
+  .nav-links li a {
+    /* font-size: 1rem; */
+    color: white;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+  </style>
+<script>
+  function filterProjects(category) {
+    const cards = document.querySelectorAll('.portfolio-card');
+    document.querySelectorAll('.filter-buttons button').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    cards.forEach(card => {
+      const categories = card.getAttribute('data-category').split(" ");
+      if (category === 'all' || categories.includes(category)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+    document.addEventListener('DOMContentLoaded', function () {
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technology - CodeL</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0a1a2f;
+      color: #fff;
+    }
+
+    .breadcrumb {
+      background: #f1f3f6;
+      color: #333;
+      padding: 0.8rem 2rem;
+      font-size: 0.85rem;
+    }
+
+    .hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 2rem;
+  background-color: #0a1a2f;
+  border-bottom: 4px solid #1ac6b5;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  color: #89f5c3;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.hero-text p {
+  color: #cbd6e2;
+  line-height: 1.8;
+  text-align: justify;
+  font-size: 1.05rem;
+}
+
+.hero-img {
+  max-width: 45%;
+}
+
+.hero-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+    .what-we-do {
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .card {
+  flex: 0 1 300px;
+  max-width: 300px;
+  background: #0a1a2f;
+  border: 2px solid #72fa9a;
+  border-radius: 10px;
+  padding: 2rem;
+  overflow: hidden;
+  color: #fff;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+    .card img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+      z-index: 0;
+      border-radius: 10px;
+    }
+
+    .card:hover img {
+      opacity: 1;
+    }
+
+    .card:hover {
+      background: #fff;
+      color: #0a1a2f;
+      z-index: 1;
+    }
+
+    .card h2,
+    .card p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .highlight {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    .stats-modern {
+  background: #fff;
+  color: #001b33;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.stats-modern h2 {
+  font-size: 2rem;
+  color: #004b77;
+  margin-bottom: 0.5rem;
+}
+
+.stats-modern .subtitle {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.top-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 250px;
+}
+
+.stat-icon {
+  font-size: 2rem;
+}
+
+.stat-card h3 {
+  font-size: 1.8rem;
+  margin: 0;
+  color: #001b33;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.donut-container-modern {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.donut-chart {
+  text-align: center;
+  max-width: 160px;
+}
+
+.donut {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.donut-bg {
+  fill: none;
+  stroke: #e6e6e6;
+  stroke-width: 4;
+}
+
+.donut-ring {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+/* .donut-text {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+  fill: #001b33;
+  text-anchor: middle;
+  transform: rotate(90deg);
+} */
+.donut-text {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.5rem;
+  fill: #001b33;
+  dominant-baseline: middle;
+}
+    .articles {
+      background-color: #f9f9f9;
+      color: #000;
+      padding: 4rem 2rem;
+    }
+
+    .articles h2 {
+      text-align: left;
+      color: #0a1a2f;
+    }
+
+    /* .article-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    } */
+.article-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+    /* .article-card {
+      background: #0a1a2f;
+      color: white;
+      flex: 1 1 30%;
+      padding: 1rem;
+      border-radius: 10px;
+    } */
+.article-card {
+  background: #0a1a2f;
+  color: white;
+  flex: 1 1 300px;
+  max-width: 300px;
+  padding: 1rem;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+    .article-card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    .article-card h3 {
+      margin: 0.5rem 0;
+    }
+
+    .article-card p {
+      font-size: 0.9rem;
+    }
+    .donut-container {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.donut-chart {
+  text-align: center;
+  max-width: 150px;
+}
+
+.donut {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.donut-bg {
+  fill: none;
+  stroke: #e6e6e6;
+  stroke-width: 3.5;
+}
+
+.donut-ring {
+  fill: none;
+  stroke: url(#gradient) #00cc99;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.donut-text {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.6rem;
+  fill: #000;
+  text-anchor: middle;
+  transform: rotate(90deg);
+}
+@media screen and (max-width: 960px) {
+  .cards {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    flex: 1 1 90%;
+    max-width: 100%;
+  }
+}
+.service-cards {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.service-cards {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 3rem;
+  background: #001b33;
+}
+
+.service-card {
+  position: relative;
+  width: 300px;
+  height: 500px;
+  border: 2px solid;
+  border-image: linear-gradient(180deg, #aefb2a, #00f7ff) 1;
+  border-radius: 12px;
+  background-color: #001b33;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.card-front {
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.card-front h2 {
+  font-size: 1.8rem;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0;
+}
+
+.card-front .arrow {
+  font-size: 1.5rem;
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+.card-hover {
+  position: absolute;
+  inset: 0;
+  background-color: #ffffff;
+  color: #001b33;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.service-card:hover .card-hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.service-card:hover .card-front {
+  opacity: 0;
+}
+
+.card-hover p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.service-links {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+.service-links li {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #001b33;
+  padding-bottom: 0.5rem;
+}
+
+.service-links a {
+  text-decoration: none;
+  color: #001b33;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+.service-links a::after {
+  content: '>';
+  font-weight: bold;
+}
+/* Arrow Styling */
+.card-front .arrow {
+  font-size: 2rem;
+  color: #ffffff;
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  transition: transform 0.3s ease;
+}
+.navbar {
+  background-color: #0a2e65;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.logo {
+  color: #9bfa68;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #9bfa68;
+}
+
+@media screen and (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    background: #001b33;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+     .article-card {
+      background: #0a1a2f;
+      color: white;
+      flex: 1 1 30%;
+      padding: 1rem;
+      border-radius: 10px;
+    }
+  }
+
+  .navbar.open .nav-links {
+    display: flex;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo">CodeL</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/static/pages/services.html">Services</a></li>
+      <li><a href="/static/pages/tech.html">Technology</a></li>
+      <li><a href="/static/pages/about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+  <div class="breadcrumb">Home / IT and Business Services</div>
+
+  <div class="hero">
+  <div class="hero-text">
+    <h1>Accelerate the Future of Healthcare</h1>
+    <p>
+      At CodeL HealthTech, we engineer smarter healthcare solutions. From predictive diagnostics to intelligent automation, our technology portfolio is built to improve patient outcomes, streamline operations, and empower providers with real-time insights. Whether you’re scaling digital infrastructure or launching AI-powered tools, we’re your partners in health innovation — ready to build what’s next.
+    </p>
+  </div>
+  <div class="hero-img">
+    <img src="/static/images/tech-banner.jpg" alt="Tech Banner" />
+  </div>
+</div>
+
+  <!-- <section class="what-we-do">
+    <h1>What We Do</h1>
+    <p>Your business is our priority. As your partner in IT and business services, we deliver on your goals from Day 1.</p>
+    <div class="cards">
+      <div class="card">
+        <h2>Maximize Technology ROI</h2>
+        <p class="highlight">Cloud, Digital and Data<br>Application Innovation<br>AI, ML and Automation<br>Agile Transformation</p>
+        <img src="/static/images/maximize.jpg" alt="Maximize Technology" />
+      </div>
+      <div class="card">
+        <h2>Drive Business Growth</h2>
+        <p class="highlight">Business Modernization<br>Technology Operations Management</p>
+        <img src="/static/images/growth.jpg" alt="Drive Growth" />
+      </div>
+      <div class="card">
+        <h2>Elevate Customer Experiences</h2>
+        <p class="highlight">Brand Strategy and Design<br>Digital Strategy & Experience<br>Data Analytics for UI/UX</p>
+        <img src="/static/images/experience.jpg" alt="Customer Experience" />
+      </div>
+    </div>
+  </section> -->
+<div class="service-cards">
+  <!-- Maximize Technology ROI -->
+  <div class="service-card">
+    <div class="card-front">
+      <h2>Maximize<br>Technology<br>ROI</h2>
+      <span class="arrow">&gt;</span>
+    </div>
+    <div class="card-hover">
+      <p>Make technology work for your business. We help you scale innovation, reduce time to value, and deliver exceptional experiences.</p>
+      <ul class="service-links">
+        <li><a href="/cloud">Cloud, Digital and Data</a></li>
+        <li><a href="/application">Application Innovation</a></li>
+        <li><a href="/ai">AI, ML and Automation</a></li>
+        <li><a href="/agile">Agile Transformation</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Drive Business Growth -->
+  <div class="service-card">
+    <div class="card-front">
+      <h2>Drive<br>Business<br>Growth</h2>
+      <span class="arrow">&gt;</span>
+    </div>
+    <div class="card-hover">
+      <p>Harmonize people, processes and technology to unlock potential. From legacy systems to strategy, your growth is our goal.</p>
+      <ul class="service-links">
+        <li><a href="/modernization">Business Modernization</a></li>
+        <li><a href="/operations">Technology Operations Management</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Elevate Customer Experiences -->
+  <div class="service-card">
+    <div class="card-front">
+      <h2>Elevate<br>Customer<br>Experiences</h2>
+      <span class="arrow">&gt;</span>
+    </div>
+    <div class="card-hover">
+      <p>Shape your future with curiosity, scale and agility. We craft transformative solutions to elevate your business.</p>
+      <ul class="service-links">
+        <li><a href="/brand">Brand Strategy and Design</a></li>
+        <li><a href="/digital-strategy">Digital Strategy and Experience Design</a></li>
+        <li><a href="/analytics-uiux">Data Analytics for UI/UX</a></li>
+        <li><a href="/workplace">Digital Workplace Services</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+ 
+  <section class="stats-modern">
+  <h2>Our Company at a Glance</h2>
+  <p class="subtitle">We Lead Customers to Success on a Global Scale</p>
+
+  <div class="top-stats">
+    <div class="stat-card">
+      <div class="stat-icon">🌐</div>
+      <div>
+        <h3>100+</h3>
+        <p>Locations worldwide</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div>
+        <h3>$7B+</h3>
+        <p>Annual revenue</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="donut-container-modern">
+    <div class="donut-chart">
+      <svg viewBox="0 0 36 36" class="donut" width="120" height="120">
+  <circle class="donut-bg" cx="18" cy="18" r="15.9155"
+    fill="none" stroke="#e6e6e6" stroke-width="4"/>
+  <circle class="donut-ring" cx="18" cy="18" r="15.9155"
+    fill="none" stroke="#0ec293" stroke-width="4"
+    stroke-dasharray="98 2" stroke-linecap="round"/>
+  <text x="18" y="20.5" class="donut-text" text-anchor="middle" font-size="6" fill="#001b33">98%</text>
+</svg>
+      <p>Customer retention</p>
+    </div>
+<defs>
+  <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#00aaff"/>
+    <stop offset="100%" stop-color="#a5dc00"/>
+  </linearGradient>
+</defs>
+    <div class="donut-chart">
+      <svg viewBox="0 0 36 36" class="donut">
+        <circle class="donut-bg" cx="18" cy="18" r="15.9155"/>
+        <circle class="donut-ring" cx="18" cy="18" r="15.9155"
+          stroke-dasharray="93 7" stroke="#00cc99"/>
+        <text x="18" y="20.5" class="donut-text" text-anchor="middle" font-size="6" fill="#001b33">98%</text>
+      </svg>
+      <p>NPS scores for services delivered</p>
+    </div>
+
+    <div class="donut-chart">
+      <svg viewBox="0 0 36 36" class="donut">
+        <circle class="donut-bg" cx="18" cy="18" r="15.9155"/>
+        <circle class="donut-ring" cx="18" cy="18" r="15.9155"
+          stroke-dasharray="30 70" stroke="#00cc99"/>
+        <text x="18" y="20.5" class="donut-text" text-anchor="middle" font-size="6" fill="#001b33">98%</text>
+      </svg>
+      <p>Higher customer satisfaction rate than the competition’s</p>
+    </div>
+  </div>
+</section>
+
+  <div class="articles">
+    <h2>Thinking Forward</h2>
+    <div class="article-grid">
+      <div class="article-card">
+        <img src="/static/images/ai-gen.jpg" alt="Gen AI" />
+        <h3>How Gen AI is Redefining the Role of Technologists</h3>
+        <p>Continuous learning boosts innovation and empowers tech leaders to drive transformation.</p>
+        <p><a href="#" style="color: #9bfa68;">Read Now →</a></p>
+      </div>
+      <div class="article-card">
+        <img src="/static/images/success.jpg" alt="Data Story" />
+        <h3>J.B. Hunt: The Road to Better Data</h3>
+        <p>BigQuery on Google Cloud helps J.B. Hunt drive insights and efficiency across operations.</p>
+        <p><a href="#" style="color: #9bfa68;">Read Now →</a></p>
+      </div>
+      <div class="article-card">
+        <img src="/static/images/cloud-risk.jpg" alt="Cloud Risk" />
+        <h3>Mitigate Risk With Security in the Cloud</h3>
+        <p>Use the power of automation to enhance compliance, agility, and peace of mind.</p>
+        <p><a href="#" style="color: #9bfa68;">Read Now →</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
